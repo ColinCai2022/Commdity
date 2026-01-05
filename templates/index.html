@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>商品管理</title>
+</head>
+<body>
+
+<h2>添加商品</h2>
+<form method="post">
+    名称：<input name="name"><br><br>
+    SKU：<input name="sku"><br><br>
+    库存：<input name="stock" type="number"><br><br>
+    价格：<input name="price" type="number" step="0.01"><br><br>
+    <button type="submit">保存</button>
+</form>
+
+<hr>
+
+<h2>商品列表</h2>
+<table border="1">
+<tr>
+    <th>ID</th>
+    <th>名称</th>
+    <th>SKU</th>
+    <th>库存</th>
+    <th>价格</th>
+</tr>
+
+{% for p in products %}
+<tr>
+    <td>{{ p[0] }}</td>
+    <td>{{ p[1] }}</td>
+    <td>{{ p[2] }}</td>
+    <td>{{ p[3] }}</td>
+    <td>{{ p[4] }}</td>
+</tr>
+{% endfor %}
+
+</table>
+
+</body>
+</html>
